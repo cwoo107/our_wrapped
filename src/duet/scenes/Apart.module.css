@@ -1,0 +1,68 @@
+.layout {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 1.6cqh;
+}
+.zero {
+  font-size: 30cqh;
+}
+.head {
+  font-weight: 900;
+  font-size: clamp(2rem, 10cqw, 3.4rem);
+}
+.note {
+  max-width: 21em;
+}
+.stack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 2cqw;
+}
+.stack.a {
+  top: 9.5cqh;
+}
+.stack.b {
+  bottom: 3.5cqh;
+}
+.book {
+  width: min(21cqw, 11.5cqh);
+}
+@container scene (min-aspect-ratio: 1/1) {
+  .layout {
+    margin: 0 auto;
+    width: 38cqw;
+    gap: 3cqh;
+  }
+  .zero {
+    font-size: min(56cqh, 40cqw);
+  }
+  .head {
+    font-size: min(4.8cqw, 10cqh);
+    white-space: nowrap;
+  }
+  .stack {
+    display: block;
+    width: 27cqw;
+  }
+  .stack.a {
+    inset: 0 auto 0 0;
+  }
+  .stack.b {
+    inset: 0 0 0 auto;
+  }
+  .book {
+    position: absolute;
+    width: min(12.5cqw, 23cqh);
+    top: calc(11cqh + var(--i) * 20.5cqh);
+    left: calc(1.5cqw + mod(var(--i), 2) * 9cqw);
+  }
+  .b .book {
+    left: auto;
+    right: calc(1.5cqw + mod(var(--i), 2) * 9cqw);
+  }
+}

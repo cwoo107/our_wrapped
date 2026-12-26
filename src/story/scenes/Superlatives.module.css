@@ -1,0 +1,226 @@
+/* Portrait: winners stack as full-width bands, books alternating sides. Wide: podiums, wall to wall. */
+.stage {
+  --head: calc(var(--safe-top) + 72px);
+  position: absolute;
+  inset: var(--head) 0 0;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.title {
+  font-size: min(10cqw, 40px);
+}
+.podium {
+  --cover: min(calc((100cqh - var(--head)) / var(--n) * 0.55), 30cqw);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5cqw;
+  min-height: 0;
+  padding: 0 var(--safe-x);
+  background: var(--block);
+  color: var(--on);
+}
+.flip {
+  flex-direction: row-reverse;
+}
+.book {
+  position: relative;
+  flex: none;
+  width: var(--cover);
+  --cover-shadow: 5px 5px 0 var(--ink);
+}
+.podium:nth-child(3) .book {
+  --cover-shadow: 5px 5px 0 var(--marigold);
+}
+.block {
+  flex: 1;
+  min-width: 0;
+}
+.text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3px, 0.9cqh, 12px);
+}
+.name {
+  font-size: clamp(1.2rem, 5.6cqw, 2.2rem);
+}
+.figure {
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+}
+.value {
+  font-size: min(16cqw, 8.4cqh);
+}
+.citation {
+  font-size: 1rem;
+  line-height: 1.28;
+}
+/* Real covers are not always legible at this size. */
+.which {
+  display: block;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seals {
+  position: absolute;
+  right: -9%;
+  bottom: -5%;
+  width: 60%;
+  display: grid;
+}
+/* Two prizes go on opposite corners, so the title still shows between them. */
+.both {
+  top: -7%;
+  align-content: space-between;
+}
+.flip .seals {
+  right: auto;
+  left: -9%;
+}
+.rosette {
+  position: relative;
+}
+.tails {
+  position: absolute;
+  left: 8%;
+  top: 74%;
+  width: 84%;
+  transform-origin: 50% 0;
+  overflow: visible;
+}
+.seal {
+  width: 100%;
+  --seal-bg: var(--tomato);
+}
+.solo {
+  --head: calc(var(--safe-top) + 112px);
+}
+.solo .podium {
+  --cover: min(50cqw, 30cqh);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5cqh;
+}
+.solo .block {
+  flex: none;
+  width: 100%;
+}
+.solo .value {
+  font-size: min(30cqw, 15cqh);
+}
+
+/* Short phones: tighter bands, and the cover speaks for the title. */
+@container scene (max-height: 760px) and (max-aspect-ratio: 1/1) {
+  .stage:not(.solo) {
+    --head: calc(var(--safe-top) + 58px);
+  }
+  .stage:not([data-n='1'], [data-n='2']) .which {
+    display: none;
+  }
+  .stage:not(.solo) .value {
+    font-size: 7.4cqh;
+  }
+}
+@container scene (min-aspect-ratio: 1/1) {
+  .title {
+    font-size: min(5.4cqw, 10.5cqh);
+  }
+  .stage {
+    inset: 0;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    align-items: end;
+  }
+  .podium,
+  .flip {
+    --cover: min(14.6cqw, 23.4cqh);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    background: none;
+  }
+  .book {
+    align-self: center;
+    margin-bottom: -4px;
+    transform-origin: 50% 100%;
+  }
+  .block {
+    flex: none;
+    height: var(--h);
+    background: var(--block);
+    padding: 3cqh 1.6cqw 0;
+    display: grid;
+    align-content: start;
+    justify-content: center;
+    text-align: center;
+  }
+  .text {
+    justify-items: center;
+    gap: 1.5cqh;
+  }
+  .name {
+    font-size: min(2.1cqw, 4cqh);
+  }
+  .value {
+    font-size: min(7.4cqw, 11.6cqh);
+  }
+  .figure {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1cqh;
+    padding-top: 0.8cqh;
+  }
+  .citation {
+    font-size: clamp(1rem, 1.35cqw, 1.5rem);
+    max-width: min(24em, 21cqw);
+  }
+  .seals,
+  .flip .seals {
+    left: auto;
+    right: -24%;
+    bottom: 12%;
+    width: 60%;
+  }
+  .both {
+    top: -4%;
+  }
+  .stage[data-n='2'] .podium {
+    --cover: min(17cqw, 26cqh);
+  }
+  .stage[data-n='2'] .value {
+    font-size: 15cqh;
+  }
+  /* One winner gets the whole stage: one long plinth, citation left, book right. */
+  .solo .podium {
+    --cover: min(26cqw, 34cqh);
+    align-items: stretch;
+    gap: 0;
+  }
+  .solo .book {
+    align-self: flex-end;
+    margin-right: 13cqw;
+  }
+  .solo .block {
+    justify-content: start;
+    text-align: left;
+    padding-left: var(--safe-x);
+  }
+  .solo .text {
+    justify-items: start;
+  }
+  .solo .figure {
+    flex-direction: row;
+    align-items: baseline;
+  }
+  .solo .value {
+    font-size: 19cqh;
+  }
+  .solo .citation {
+    max-width: 50cqw;
+  }
+}

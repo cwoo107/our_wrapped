@@ -1,0 +1,212 @@
+.layout {
+  --star: min(10.6cqw, 6.4cqh);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  row-gap: 1.8cqh;
+  column-gap: 4cqw;
+}
+.masthead {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55em 0;
+  border-block: 2px solid var(--fg);
+  box-shadow: 0 5px 0 var(--bg), 0 6px 0 var(--fg);
+}
+.wideOnly {
+  display: none;
+}
+.headline {
+  grid-column: 1 / -1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  margin-left: -0.3cqw;
+}
+.versus {
+  display: grid;
+  gap: 1.4cqh;
+  align-content: center;
+}
+.you {
+  color: var(--you);
+}
+.everyone {
+  color: var(--fg);
+}
+.who {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5cqh;
+}
+.who > :first-child {
+  font-size: 3cqh;
+  font-weight: 800;
+}
+.score {
+  font-size: 3.4cqh;
+  letter-spacing: -0.03em;
+}
+.photo {
+  position: relative;
+  align-self: center;
+}
+.cover {
+  --w: min(24cqw, 16cqh);
+  width: var(--w) !important;
+  box-shadow: 6px 6px 0 var(--you);
+}
+.seal {
+  position: absolute;
+  width: min(23cqw, 12cqh);
+  right: -2.6cqw;
+  bottom: -4.4cqh;
+}
+.gap {
+  display: block;
+  font-size: 1.9em;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.foot {
+  grid-column: 1 / -1;
+  margin-top: 2cqh;
+}
+.rest {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3cqw;
+  padding-top: 1.6cqh;
+  margin-bottom: 1.4cqh;
+  position: relative;
+}
+.rest::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--fg);
+  transform: scaleX(var(--rule));
+  transform-origin: 0 50%;
+  transition: transform 0.5s var(--ease-out);
+}
+.rest li {
+  min-width: 0;
+}
+.delta {
+  display: block;
+  margin-top: 0.25em;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  font-weight: 900;
+  font-size: min(6.6cqw, 3.4cqh);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+.loved .delta {
+  color: var(--accent2);
+}
+.panned .delta {
+  color: var(--accent);
+}
+.itemTitle,
+.itemScore {
+  display: none !important;
+}
+/* One take in the whole year gets the whole page. */
+.solo {
+  --star: min(10.6cqw, 7.4cqh);
+}
+.solo .cover {
+  --w: min(26cqw, 18cqh);
+}
+
+@container scene (min-aspect-ratio: 1/1) {
+  .layout {
+    --star: min(5.6cqw, 9.6cqh);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    row-gap: 2.2cqh;
+    column-gap: 5cqw;
+  }
+  .wideOnly {
+    display: inline;
+  }
+  .headline {
+    grid-column: 1;
+  }
+  .versus {
+    grid-column: 1;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 3cqw;
+  }
+  .who > :first-child {
+    font-size: 4.4cqh;
+  }
+  .score {
+    font-size: 5.6cqh;
+  }
+  .photo {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    margin-right: 2cqw;
+  }
+  .cover {
+    --w: min(25cqw, 33cqh);
+    box-shadow: 14px 14px 0 var(--you);
+  }
+  .seal {
+    width: min(14cqw, 21cqh);
+    right: -4cqw;
+    bottom: -4cqh;
+  }
+  .foot {
+    margin-top: 2.4cqh;
+  }
+  .rest {
+    gap: 2.4cqw;
+    padding-top: 2cqh;
+  }
+  .rest li {
+    display: grid;
+    grid-template-columns: min(4.6cqw, 7.4cqh) minmax(0, 1fr);
+    gap: 0.9cqw;
+    align-items: center;
+  }
+  .delta {
+    text-align: left;
+    margin: 0;
+    font-size: min(2.8cqw, 4.4cqh);
+  }
+  .itemTitle {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-weight: 600;
+    font-size: clamp(0.8125rem, 1.75cqh, 1.125rem);
+    line-height: 1.2;
+  }
+  .solo {
+    --star: min(4.6cqw, 9.6cqh);
+  }
+  .solo .cover {
+    --w: min(26cqw, 40cqh);
+  }
+}
+/* Phones on their side keep the fight and drop the undercard. */
+@container scene (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .rest {
+    display: none;
+  }
+  .cover {
+    --w: min(24cqw, 31cqh);
+  }
+}

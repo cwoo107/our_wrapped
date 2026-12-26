@@ -1,0 +1,145 @@
+.stage {
+  /* The awning swallows the player's controls, then hangs its scallops below them. */
+  --flap: clamp(26px, 4.4cqh, 44px);
+  position: absolute;
+  inset: 0;
+}
+.awning {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--safe-top) + var(--flap) - 1px);
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  filter: drop-shadow(0 5px 0 var(--ink));
+}
+/* Extra cloth above, so the spring never shows its hem. */
+.awning::before {
+  content: '';
+  position: absolute;
+  inset: -40cqh 0 calc(var(--flap) + 6px);
+  background: var(--accent);
+  border-bottom: 4px solid var(--ink);
+  z-index: 1;
+}
+.awning i {
+  flex: none;
+  width: calc(var(--flap) * 1.7);
+  background: var(--accent2);
+  border-radius: 0 0 999px 999px;
+}
+.awning i:nth-child(odd) {
+  background: var(--accent);
+}
+/* The ledge the window ends on. */
+.sill {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2.4cqh;
+  background: var(--ink);
+}
+
+.layout {
+  padding-top: calc(clamp(26px, 4.4cqh, 44px) + 1cqh);
+}
+.words {
+  display: grid;
+  gap: 0.4cqh;
+  font-weight: inherit;
+}
+.line {
+  display: block;
+  font-size: clamp(1.25rem, 5.6cqmin, 2.7rem);
+}
+.word {
+  display: block;
+  font-size: min(12.4cqw, 7.4cqh);
+  font-weight: 900;
+}
+
+.window {
+  position: absolute;
+  inset: 0;
+}
+.pick {
+  position: absolute;
+}
+.tag {
+  position: absolute;
+  top: 88%;
+  left: 1%;
+  right: 1%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 5px 4px 6px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  text-align: center;
+}
+.tag > :first-child {
+  color: var(--ink);
+}
+.tag b,
+.tag span {
+  max-width: 100%;
+}
+.tag b {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 30, 'SOFT' 100, 'WONK' 1;
+  font-weight: 750;
+  font-size: min(clamp(0.75rem, 1.75cqmin, 1rem), calc(var(--w) * 0.122));
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-wrap: balance;
+}
+.tag > span:last-child {
+  font-family: var(--font-text);
+  font-weight: 550;
+  font-size: min(clamp(0.6875rem, 1.35cqmin, 0.8rem), calc(var(--w) * 0.112));
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lead {
+  left: 9%;
+  right: 9%;
+  gap: 4px;
+  padding: 9px 10px 11px;
+  border-width: 3px;
+  background: var(--marigold);
+}
+.lead b {
+  font-size: clamp(1.05rem, 3cqmin, 1.7rem);
+}
+.lead > span:last-child {
+  font-size: clamp(0.8rem, 1.8cqmin, 1rem);
+}
+
+@container scene (min-aspect-ratio: 1/1) {
+  .layout {
+    padding-top: calc(clamp(26px, 4.4cqh, 44px) + 4cqh);
+  }
+  .words {
+    max-width: 23cqw;
+    gap: 2cqh;
+  }
+  .line {
+    font-size: min(2.7cqw, 5cqh);
+  }
+  .word {
+    font-size: min(7.6cqw, 13cqh);
+    line-height: 0.88;
+  }
+  .solo .words {
+    max-width: 42cqw;
+  }
+  .solo .word {
+    font-size: min(11cqw, 20cqh);
+  }
+}

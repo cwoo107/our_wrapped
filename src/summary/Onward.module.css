@@ -1,0 +1,147 @@
+.duet {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(64px, 8vw, 128px);
+}
+.pitch {
+  padding: 0 var(--pad);
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(24px, 5vw, 90px);
+  align-items: end;
+}
+.pitch h2 {
+  font-size: clamp(3.1rem, 8.6vw, 8.6rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+.pitch > div {
+  display: grid;
+  gap: 26px;
+  justify-items: start;
+}
+.pitch p {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+}
+.rack {
+  --shelf-h: clamp(170px, 21vw, 320px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(64px, 7vw, 110px);
+  border-bottom: 18px solid var(--ink);
+}
+.half {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 0;
+  /* Books run off the page on both sides; the two shelves meet in the middle. */
+  justify-content: flex-end;
+}
+.half.ghosts {
+  justify-content: flex-start;
+  margin-left: 26px;
+}
+.tag {
+  position: absolute;
+  bottom: calc(var(--shelf-h) * 1.02 + 6px);
+  right: 0;
+  font-size: 0.875rem;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ghosts .tag {
+  right: auto;
+  left: 0;
+}
+.ghost {
+  background: none !important;
+  box-shadow: none;
+  border: 2.5px dashed var(--ink);
+  border-bottom: 0;
+}
+
+.end {
+  position: relative;
+  padding: clamp(60px, 7vw, 110px) var(--pad) 26px;
+}
+.other h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+}
+.other ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(24px, 3.4vw, 56px);
+  margin: 26px 0 clamp(48px, 6vw, 84px);
+}
+.other button {
+  text-align: left;
+  display: grid;
+  gap: 6px;
+  padding: 6px 0;
+}
+.other b {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  font-weight: 900;
+  font-size: clamp(3.2rem, 7vw, 6.6rem);
+  letter-spacing: -0.055em;
+  line-height: 0.86;
+}
+.dense b {
+  font-size: clamp(2.3rem, 4.4vw, 4.2rem);
+}
+.other button:disabled {
+  color: var(--accent);
+  cursor: default;
+}
+.other button:disabled b {
+  font-style: italic;
+}
+@media (hover: hover) {
+  .other button:not(:disabled):hover b {
+    color: var(--accent2);
+  }
+}
+.last {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-top: clamp(56px, 7vw, 100px);
+}
+
+@media (max-width: 860px) {
+  .other ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .other b {
+    font-size: 17.5vw;
+  }
+  .other .dense b {
+    font-size: 17.5vw;
+  }
+  .last > * {
+    flex: 1 1 100%;
+  }
+  .pitch {
+    grid-template-columns: 1fr;
+  }
+  .rack {
+    border-bottom-width: 12px;
+  }
+  .half.ghosts {
+    margin-left: 16px;
+  }
+}

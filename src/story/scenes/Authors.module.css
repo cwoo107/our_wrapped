@@ -1,0 +1,228 @@
+.bill {
+  display: flex;
+  flex-direction: column;
+}
+.setup {
+  flex: none;
+}
+.name {
+  flex: none;
+  height: 29cqh;
+  margin: 1.4cqh 0 0 -0.6cqw;
+  color: var(--accent);
+}
+.line {
+  line-height: 0.8;
+  white-space: nowrap;
+}
+/* The hand gets the space between the name and the facts, and is sized to it. */
+.fan {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: -1cqh 0 1cqh;
+  container-type: size;
+}
+.card {
+  --cw: min(32cqw, 53cqh);
+  position: absolute;
+  width: var(--cw);
+  top: calc(50% - var(--cw) * 0.95);
+  left: calc(50% - var(--cw) / 2);
+  transform-origin: 50% 210%;
+}
+.facts {
+  margin-top: auto;
+}
+.tally {
+  font-size: min(7.4cqw, 4cqh);
+  font-weight: 800;
+  color: var(--accent2);
+}
+.others {
+  margin-top: 1.2cqh;
+}
+.also {
+  display: block !important;
+  margin-bottom: 0.4cqh;
+}
+.others li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 72, 'SOFT' 100, 'WONK' 1;
+  font-weight: 700;
+  font-size: min(5.4cqw, 2.7cqh);
+  line-height: 1.26;
+  letter-spacing: -0.02em;
+}
+.other {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.others i {
+  flex: 1;
+  min-width: 1em;
+  border-bottom: 0.13em dotted var(--accent);
+}
+.n {
+  color: var(--accent);
+}
+.kicker {
+  margin-top: 1.4cqh;
+}
+.alone .card {
+  --cw: min(44cqw, 53cqh);
+}
+/* Small phones: the hand of cards is worth more than third and fourth billing. */
+@container scene (max-height: 720px) {
+  .others li:nth-child(n + 3) {
+    display: none;
+  }
+  .setup + .name {
+    height: 27cqh;
+  }
+}
+
+.ensemble {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqh;
+}
+.count {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5cqw;
+  margin-top: 1.4cqh;
+}
+.count > :first-child {
+  font-size: min(23cqh, calc(66cqw / (var(--digits) * 0.6)));
+  color: var(--accent);
+  margin-left: -0.04em;
+}
+.unit {
+  font-size: min(9.6cqw, 6cqh);
+  line-height: 0.75;
+}
+.none {
+  margin-top: 1.6cqh;
+}
+.none em {
+  color: var(--accent2);
+}
+.wall {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.names {
+  display: flex;
+  justify-content: space-between;
+  line-height: 1;
+  white-space: nowrap;
+}
+.names span {
+  display: inline-block;
+}
+.tone0 {
+  color: var(--accent);
+}
+.tone1 {
+  color: var(--fg);
+}
+.tone2 {
+  color: var(--accent2);
+}
+
+@container scene (min-aspect-ratio: 1/1) {
+  .bill {
+    display: grid;
+    grid-template-columns: 52cqw;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .setup + .name {
+    height: auto;
+    min-height: 0;
+    margin-top: 2cqh;
+  }
+  .fan {
+    position: absolute;
+    container-type: normal;
+    margin: 0;
+    left: calc(85cqw - var(--safe-x));
+    top: calc(26cqh - var(--safe-top));
+  }
+  .card {
+    --cw: min(18cqw, 29.5cqh);
+    top: 0;
+    left: calc(var(--cw) / -2);
+    transform-origin: 50% 190%;
+  }
+  .facts {
+    display: grid;
+    grid-row: 3;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4cqw;
+    align-items: start;
+    margin-top: 3cqh;
+  }
+  .tally {
+    font-size: min(3.4cqw, 5.4cqh);
+  }
+  .others {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+  .others li {
+    font-size: min(1.75cqw, 3cqh);
+  }
+  .alone .fan {
+    left: calc(87cqw - var(--safe-x));
+  }
+  .alone .card {
+    --cw: min(20cqw, 33cqh);
+  }
+  .alone .facts {
+    grid-template-columns: 1fr;
+  }
+  .ensemble {
+    display: grid;
+    grid-template-columns: 30cqw minmax(0, 1fr);
+    column-gap: 5cqw;
+  }
+  .lede {
+    display: flex;
+    flex-direction: column;
+  }
+  .count {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3cqh;
+    margin-top: 3.4cqh;
+  }
+  .count > :first-child {
+    font-size: min(47cqh, calc(31cqw / (var(--digits) * 0.6)));
+  }
+  .unit {
+    font-size: min(7.4cqw, 13cqh);
+    line-height: 0.85;
+  }
+  .none {
+    margin-top: 3cqh;
+  }
+  .lede .kicker {
+    margin-top: auto;
+    padding-top: 1.6cqh;
+  }
+}
+@container scene (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .lede .kicker {
+    display: none;
+  }
+}

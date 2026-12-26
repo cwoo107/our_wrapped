@@ -1,0 +1,4 @@
+.summary {
+  --pad: clamp(20px, 4.4vw, 72px);
+  overflow-x: clip;
+}

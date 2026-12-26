@@ -1,0 +1,215 @@
+.shelf {
+  position: relative;
+  --edge: 30px;
+}
+.band {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 27vw) minmax(0, 1fr);
+  align-items: end;
+}
+/* The bottom shelf runs the whole width of the page, under the month's name too. */
+.band:not(.empty)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--edge);
+  background: var(--ink);
+}
+.month {
+  padding: clamp(36px, 4.4vw, 72px) 20px calc(var(--edge) + 22px) var(--pad);
+  align-self: end;
+}
+.month h3 {
+  font-size: clamp(2.5rem, 5vw, 5.2rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  margin-left: -0.03em;
+}
+.month p {
+  margin-top: 12px;
+  font-weight: 600;
+}
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--book), 1fr));
+  padding-top: clamp(40px, 5vw, 84px);
+  overflow-x: clip;
+}
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 26px;
+}
+.item:first-child .book,
+.item .book {
+  width: calc(100% - 16px);
+  margin-right: 16px;
+}
+.book {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  transition: transform 0.35s var(--spring);
+  transform-origin: 50% 100%;
+}
+.book:focus-visible {
+  outline-offset: 2px;
+  z-index: 3;
+}
+.on {
+  transform: translateY(-14px) rotate(-1.5deg);
+}
+.lazy {
+  height: 100%;
+  overflow: hidden;
+}
+/* The shelf runs under every book and off the right side of the page. */
+.edge {
+  position: relative;
+  height: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--ink);
+  /* Reaches the page edge past the last whole column; the list clips the rest. */
+  box-shadow: -40px 0 0 var(--ink), 40px 0 0 var(--ink);
+  color: var(--marigold);
+}
+.star {
+  position: relative;
+  z-index: 2;
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+.empty {
+  display: block;
+}
+.empty .month {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 20px;
+  padding-block: 18px;
+}
+.empty .month h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+}
+.empty .month p {
+  margin: 0;
+}
+
+.slip {
+  position: absolute;
+  z-index: 60;
+  width: min(300px, calc(100vw - 24px));
+  padding: 18px 20px;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  pointer-events: none;
+  animation: slip 0.28s var(--ease-out);
+}
+@keyframes slip {
+  from {
+    opacity: 0;
+    transform: translateY(10px) rotate(1.5deg);
+  }
+}
+.slip strong {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 40, 'SOFT' 100, 'WONK' 1;
+  font-weight: 750;
+  font-size: 1.375rem;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+}
+.slip > span,
+.slip p {
+  font-size: 1rem;
+  font-weight: 550;
+  line-height: 1.3;
+}
+.slip dl {
+  width: 100%;
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  padding-top: 10px;
+  border-top: 2px solid;
+}
+.slip dt {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.slip dd {
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+@media (max-width: 760px) {
+  .shelf {
+    --edge: 22px;
+  }
+  .band {
+    display: block;
+  }
+  .month {
+    padding: 34px var(--pad) 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+  }
+  .month h3 {
+    font-size: 2.9rem;
+  }
+  .month p {
+    margin: 0;
+  }
+  .books {
+    grid-template-columns: repeat(auto-fill, minmax(var(--book-m), 1fr));
+    padding: 4px calc(var(--pad) - 10px) 0 var(--pad);
+  }
+  .item {
+    padding-top: 18px;
+  }
+  .item:first-child .book,
+  .item .book {
+    width: calc(100% - 10px);
+    margin-right: 10px;
+  }
+  .star {
+    width: 11px;
+    height: 11px;
+  }
+  .edge {
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book {
+    transition: none;
+  }
+  .slip {
+    animation: none;
+  }
+}

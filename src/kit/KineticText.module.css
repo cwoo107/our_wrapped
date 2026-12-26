@@ -1,0 +1,27 @@
+.word {
+  white-space: nowrap;
+}
+.open,
+.slot {
+  display: inline-block;
+}
+/* The slot clips the piece until it rises. Padding keeps descenders and italic overhangs visible,
+   and the negative margin gives that space back so line spacing is untouched. */
+.slot {
+  overflow: clip;
+  vertical-align: bottom;
+  padding: 0.14em 0.3em 0.26em;
+  margin: -0.14em -0.3em -0.26em;
+}
+.piece {
+  display: inline-block;
+  transform-origin: 0% 100%;
+  white-space: pre;
+}
+.accent {
+  font-style: italic;
+  color: var(--accent);
+}
+.italic {
+  font-style: italic;
+}

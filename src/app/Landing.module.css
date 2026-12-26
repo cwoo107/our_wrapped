@@ -1,0 +1,365 @@
+.page {
+  overflow-x: clip;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  --pad: clamp(20px, 4.4vw, 72px);
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template: auto auto 1fr auto / minmax(0, 1fr);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px var(--pad) 0;
+  min-height: 56px;
+}
+.how {
+  text-underline-offset: 0.35em;
+  padding: 10px 0;
+}
+.headline {
+  padding: clamp(6px, 1.4svh, 24px) var(--pad) 0;
+  font-size: min(15.4vw, 24.5svh);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.84;
+  margin-left: -0.04em;
+  text-wrap: nowrap;
+}
+.pitch {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(24px, 5.6svh, 60px) var(--pad) 0;
+}
+.pitch p {
+  font-size: clamp(1.0625rem, 1.55vw, 1.4rem);
+  max-width: 21.5em;
+}
+.actions {
+  flex: none;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.duet {
+  min-height: 44px;
+  font-weight: 550;
+  text-align: left;
+}
+.duet span {
+  display: inline-block;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.demo {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
+  --btn-shadow: var(--tomato);
+}
+/* Beside the pitch there is only so much room before the blank cover. */
+@media (max-width: 1200px) and (min-aspect-ratio: 1/1) {
+  .duet span {
+    display: block;
+  }
+}
+@media (max-width: 900px) and (min-aspect-ratio: 1/1) {
+  .duet {
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+}
+
+/* ---------- the shelf ---------- */
+.shelf {
+  --shelf-h: clamp(150px, 29svh, 340px);
+  position: relative;
+  align-self: end;
+  display: flex;
+  align-items: flex-end;
+  /* Fixed to the spines: the blank cover is taller and stands up out of the row. */
+  height: calc(var(--shelf-h) + 18px);
+  border-bottom: 18px solid var(--ink);
+  margin-top: 16px;
+}
+.left,
+.right {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  min-width: 0;
+  transition: transform 0.5s var(--spring);
+}
+.left {
+  flex: 1 1 0;
+  justify-content: flex-end;
+}
+.right {
+  flex: 0 0 5.5vw;
+}
+.parted .left {
+  transform: translateX(-46px);
+}
+.parted .right {
+  transform: translateX(46px);
+}
+.lifter {
+  flex: none;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.stock {
+  animation: stock 0.8s var(--spring-soft) backwards;
+}
+@keyframes stock {
+  from {
+    transform: translateY(-110svh) rotate(-14deg);
+  }
+}
+
+/* The gap on the shelf: a blank paperback waiting to be printed. */
+.slot {
+  --sw: min(calc(var(--shelf-h) * 1.28), 25vw);
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: var(--sw);
+  height: calc(var(--sw) * 1.5);
+  margin: 0 14px;
+  padding: calc(var(--sw) * 0.055);
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-bottom: 0;
+  box-shadow: 8px 0 0 var(--tomato);
+  text-align: left;
+  transition: transform 0.45s var(--spring), background-color 0.15s;
+  animation: stock 0.9s 0.15s var(--spring-soft) backwards;
+  transform-origin: 50% 100%;
+}
+.slotRule {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--sw) * 0.055);
+  border: 2.5px dashed var(--ink);
+}
+.slotTitle {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  font-weight: 900;
+  font-size: calc(var(--sw) * 0.19);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+.slotFile {
+  margin-top: auto;
+  font-size: max(10.5px, calc(var(--sw) * 0.046));
+  letter-spacing: 0.03em;
+}
+.slotCta {
+  margin-top: calc(var(--sw) * 0.05);
+  padding: 0.62em 0.5em;
+  background: var(--tomato);
+  font-weight: 700;
+  font-size: max(15px, calc(var(--sw) * 0.072));
+  line-height: 1.1;
+  text-align: center;
+}
+@media (hover: none) {
+  .slotFile {
+    display: none;
+  }
+  .slotCta {
+    margin-top: auto;
+  }
+}
+@media (hover: hover) {
+  .slot:hover {
+    transform: translateY(-14px) rotate(-1.6deg);
+  }
+}
+.slot.over {
+  transform: translateY(-30px) scale(1.07) rotate(-3deg);
+  background: var(--rose);
+}
+.slot:focus-visible {
+  outline: 4px solid var(--cobalt);
+  outline-offset: 4px;
+}
+
+/* A slip tucked into the page, as printers did for mistakes. */
+.erratum {
+  position: absolute;
+  z-index: 60;
+  right: var(--pad);
+  top: 74px;
+  width: min(400px, calc(100% - 2 * var(--pad)));
+  padding: 18px 20px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  rotate: 1.4deg;
+  animation: slip 0.5s var(--spring-soft) backwards;
+}
+.erratum p {
+  margin: 6px 0 12px;
+  font-size: 1.125rem;
+  font-weight: 550;
+  line-height: 1.35;
+}
+.erratumActions {
+  display: flex;
+  gap: 20px;
+}
+.erratumActions button {
+  min-height: 44px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+@keyframes slip {
+  from {
+    transform: translateY(-160%) rotate(8deg);
+  }
+}
+
+/* ---------- three steps ---------- */
+.steps {
+  position: relative;
+  padding: clamp(64px, 11vw, 150px) clamp(20px, 4.4vw, 72px);
+}
+.steps h2 {
+  font-size: clamp(2.7rem, 7.4vw, 7rem);
+  max-width: 11em;
+}
+.steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(28px, 4vw, 72px);
+  margin-top: clamp(44px, 7vw, 100px);
+}
+.steps li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 4px solid var(--ink);
+}
+.num {
+  font-size: clamp(8rem, 17vw, 16rem);
+  color: var(--accent);
+  margin-bottom: 0.06em;
+}
+.steps h3 {
+  font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+}
+.steps p {
+  max-width: 34em;
+  margin-bottom: 6px;
+}
+
+/* ---------- colophon ---------- */
+.colophon {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.promise {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(24px, 5vw, 90px);
+  align-items: end;
+  padding: clamp(64px, 10vw, 140px) clamp(20px, 4.4vw, 72px) 0;
+}
+.promise h2 {
+  font-size: clamp(3rem, 8.4vw, 8rem);
+}
+.promise em {
+  color: var(--accent);
+}
+.fine {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.fine p {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+}
+.toybox {
+  position: relative;
+  height: clamp(380px, 40vw, 580px);
+  margin-top: 24px;
+  border-bottom: 18px solid var(--ink);
+}
+.footer {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding: 20px clamp(20px, 4.4vw, 72px) 26px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .headline {
+    font-size: min(21.6vw, 17svh);
+  }
+  .top .how {
+    display: none;
+  }
+  .pitch {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .shelf {
+    --shelf-h: clamp(170px, 29svh, 280px);
+    height: calc(var(--shelf-h) * 1.25 + 12px);
+    border-bottom-width: 12px;
+  }
+  .right {
+    flex: 1 1 0;
+  }
+  .slot {
+    --sw: calc(var(--shelf-h) * 0.82);
+    margin: 0 8px;
+    box-shadow: 5px 0 0 var(--tomato);
+  }
+  .steps ol,
+  .promise {
+    grid-template-columns: 1fr;
+  }
+  .steps li {
+    position: relative;
+  }
+  .num {
+    font-size: 8.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stock,
+  .slot,
+  .erratum {
+    animation: none;
+  }
+  .left,
+  .right,
+  .slot {
+    transition: none;
+  }
+}

@@ -1,0 +1,189 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.layout em {
+  color: var(--accent2);
+}
+.setup {
+  font-size: clamp(1.4rem, 6.4cqmin, 3.4rem);
+}
+.numeral {
+  font-size: min(calc(93cqw / var(--ems)), 24cqh);
+  line-height: 0.74;
+  margin: 0.1em 0 0 -0.05em;
+}
+.pages {
+  font-size: min(17cqw, 8cqh);
+  line-height: 0.9;
+  font-weight: 900;
+  margin-top: 0.12em;
+}
+.kicker {
+  font-size: clamp(1.35rem, 6cqmin, 3.2rem);
+  margin-top: 1.6cqh;
+}
+.body {
+  margin-top: 1cqh;
+  text-wrap: pretty;
+}
+.small {
+  margin-top: 1cqh;
+}
+
+.stage,
+.world {
+  position: absolute;
+  inset: 0;
+}
+.floor {
+  position: absolute;
+  inset: auto -100% 0;
+  background: var(--ink);
+}
+/* So the floor still reaches the edge of the stage while the camera is close. */
+.floor::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -100cqh;
+  background: inherit;
+}
+.yard {
+  position: absolute;
+}
+.yard svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.tower {
+  position: absolute;
+  height: 0;
+}
+.flat {
+  position: absolute;
+  visibility: hidden;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 30, 'SOFT' 60, 'WONK' 1;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 rgb(255 246 228 / 0.3), inset 0 -1px 0 rgb(20 17 15 / 0.45);
+}
+.d0 { background-image: linear-gradient(90deg, var(--a) 0 8%, transparent 0 92%, var(--a) 0); }
+.d1 { background-image: linear-gradient(90deg, transparent 6%, var(--a) 0 8%, transparent 0 10%, var(--a) 0 12%, transparent 0 88%, var(--a) 0 90%, transparent 0 92%, var(--a) 0 94%, transparent 0); }
+.d2 { background-image: linear-gradient(90deg, transparent 86%, var(--a) 0); }
+.go .flat {
+  visibility: visible;
+  animation: land 0.42s cubic-bezier(0.5, 0, 0.9, 0.6) backwards;
+}
+@keyframes land {
+  from {
+    transform: translateY(-70cqh) rotate(-7deg);
+  }
+  82% {
+    transform: none;
+  }
+  90% {
+    transform: translateY(-3px);
+  }
+}
+
+.height {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  white-space: nowrap;
+}
+.height b {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  font-weight: 900;
+  font-size: clamp(1.5rem, 5cqmin, 2.9rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.note {
+  position: absolute;
+  text-align: right;
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  padding-bottom: 5px;
+  border-bottom: 2.5px solid var(--ink);
+}
+.note :global(.t-label) {
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.noteTitle {
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 30, 'SOFT' 100, 'WONK' 1;
+  font-weight: 700;
+  font-size: clamp(0.875rem, 2.3cqmin, 1.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.lead {
+  position: absolute;
+  left: 100%;
+  overflow: visible;
+}
+
+/* Small phones, or any phone with the browser's bars showing. */
+@container scene (max-aspect-ratio: 1/1) and (max-height: 720px) {
+  .numeral {
+    font-size: min(calc(86cqw / var(--ems)), 20cqh);
+  }
+  .kicker {
+    font-size: 1.25rem;
+    margin-top: 1cqh;
+  }
+  .body {
+    font-size: 1rem;
+    line-height: 1.3;
+    margin-top: 0.5cqh;
+  }
+}
+@container scene (min-aspect-ratio: 1/1) {
+  .layout {
+    max-width: 47cqw;
+  }
+  .numeral {
+    font-size: min(calc(50cqw / var(--ems)), 38cqh);
+    margin-top: 0.12em;
+  }
+  .pages {
+    font-size: min(11.5cqw, 19cqh);
+  }
+  .kicker {
+    margin-top: auto;
+    max-width: 38cqw;
+    font-size: min(3.4cqw, 6.4cqh);
+  }
+  .body {
+    max-width: 38cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .go .flat {
+    animation: show 0.4s backwards;
+    animation-delay: 0s !important;
+  }
+  @keyframes show {
+    from {
+      opacity: 0;
+    }
+  }
+}

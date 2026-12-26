@@ -1,0 +1,76 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 3cqh;
+}
+.roll {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--accent);
+}
+.credit {
+  position: relative;
+}
+.role {
+  display: block;
+  color: var(--paper);
+  padding-bottom: 0;
+}
+.text {
+  display: block;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+.credit:nth-child(even) .text {
+  color: var(--paper);
+}
+.credit:last-child .text {
+  color: var(--accent2);
+}
+.measure {
+  position: absolute;
+  visibility: hidden;
+  font-size: 100px;
+  white-space: nowrap;
+}
+.end {
+  flex: none;
+  display: grid;
+  gap: 1.6cqh;
+}
+.line {
+  font-size: min(10cqw, 5.6cqh);
+}
+.close {
+  display: grid;
+  gap: 2.2cqh;
+  justify-items: start;
+}
+.button {
+  --btn-bg: var(--marigold);
+  --btn-fg: var(--ink);
+  --btn-shadow: var(--tomato);
+}
+@container scene (min-aspect-ratio: 1/1) {
+  .layout {
+    display: grid;
+    grid-template-columns: 59cqw 1fr;
+    gap: 5cqw;
+  }
+  .roll {
+    height: 100%;
+  }
+  .end {
+    align-self: end;
+    gap: 3cqh;
+  }
+  .line {
+    font-size: min(4.8cqw, 11cqh);
+  }
+  .close {
+    gap: 4cqh;
+  }
+}

@@ -1,0 +1,84 @@
+.both {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+.side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 0;
+}
+.a {
+  --from: -90cqw;
+  --spin: -60deg;
+  color: var(--ink);
+}
+.b {
+  --from: 90cqw;
+  --spin: 60deg;
+  color: var(--paper);
+}
+.words {
+  display: grid;
+  gap: 1cqh;
+  padding: 0 var(--safe-x);
+}
+.a .words {
+  padding-top: var(--safe-top);
+}
+.b .words {
+  padding-top: 3cqh;
+}
+.shelves {
+  height: 19cqh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  padding: 0 3px;
+  border-bottom: 6px solid var(--ink);
+}
+.b .row {
+  flex-direction: row-reverse;
+}
+.spine {
+  visibility: hidden;
+}
+.go .spine {
+  visibility: visible;
+  animation: in 0.8s var(--spring-soft) backwards;
+}
+@keyframes in {
+  from {
+    transform: translate(var(--from), -10cqh) rotate(var(--spin));
+  }
+}
+@container scene (min-aspect-ratio: 1/1) {
+  .both {
+    grid-template: 1fr / 1fr 1fr;
+  }
+  .side {
+    overflow: hidden;
+  }
+  .words,
+  .b .words {
+    padding: calc(var(--safe-top) + 3cqh) 4.4cqw 0;
+    gap: 2cqh;
+  }
+  .shelves {
+    height: 42cqh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .go .spine {
+    animation: none;
+  }
+}

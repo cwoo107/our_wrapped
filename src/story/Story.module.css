@@ -1,0 +1,116 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y pinch-zoom;
+}
+.page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+/* A skewed bar whose slope matches the wipe polygon (20% of width over full height). */
+.band {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  clip-path: polygon(20% 0, 42% 0, 22% 100%, 0 100%);
+  z-index: 4;
+  pointer-events: none;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.chrome {
+  position: absolute;
+  z-index: 70;
+  inset: 0 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) clamp(16px, 2.4vw, 36px) 0;
+  pointer-events: none;
+  transition: color 0.2s 0.36s;
+}
+.bar {
+  display: flex;
+  gap: 5px;
+}
+.segment {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+}
+.segment::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0.28;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+}
+.running {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  margin-right: -11px;
+  flex: none;
+}
+.folio {
+  padding: 0 8px;
+}
+.icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.icon:focus-visible {
+  outline-offset: -4px;
+}
+.icon:disabled {
+  opacity: 0.3;
+}
+@media (hover: hover) {
+  .icon:hover svg {
+    transform: scale(1.18);
+  }
+}
+/* Phones tap the page itself; the arrows stay reachable by keyboard and screen reader. */
+@media (hover: none), (max-width: 700px) {
+  .nav:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

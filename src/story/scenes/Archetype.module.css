@@ -1,0 +1,108 @@
+.stage {
+  position: absolute;
+  inset: 0;
+}
+/* The inside back cover of the book: cloth edge, marigold endpaper. */
+.board {
+  position: absolute;
+  z-index: 1;
+  background: var(--marigold);
+  border: 1.6cqmin solid var(--ink);
+  box-shadow: -1.6cqmin 0 0 var(--moss), 0 -1.6cqmin 0 var(--moss), -1.6cqmin -1.6cqmin 0 var(--moss), 1.6cqmin -1.6cqmin 0 var(--moss), 1.6cqmin 0 0 var(--moss);
+}
+.plate {
+  display: block;
+  padding: 2cqmin;
+  text-align: center;
+}
+.card {
+  position: absolute;
+  box-shadow: max(5px, 0.9cqmin) max(5px, 0.9cqmin) 0 var(--ink);
+}
+.pocket {
+  position: absolute;
+  z-index: 3;
+}
+.envelope {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.notice {
+  position: absolute;
+  inset: 32% 12% auto;
+  color: var(--paper);
+  text-align: center;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 40, 'SOFT' 100, 'WONK' 1;
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.words {
+  position: relative;
+  height: 100%;
+}
+.setup {
+  display: grid;
+  gap: 1.6cqh;
+}
+.second {
+  font-size: min(13.4cqw, 8.5cqh);
+}
+.verdict {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-size: min(1.75rem, calc(98cqw / ((var(--len) + 25) * 0.5)));
+}
+.verdict em {
+  color: var(--ink);
+}
+/* No room above the card on a short phone. */
+@container scene (max-height: 760px) and (max-aspect-ratio: 1/1) {
+  .verdict {
+    display: none;
+  }
+}
+@container scene (min-aspect-ratio: 1/1) {
+  .words {
+    max-width: 44cqw;
+    display: grid;
+    align-items: end;
+  }
+  .setup {
+    grid-area: 1/1;
+    gap: 3cqh;
+  }
+  .second {
+    font-size: min(5.6cqw, 13cqh);
+  }
+  .verdict {
+    position: static;
+    grid-area: 1/1;
+    text-align: left;
+    white-space: normal;
+  }
+  .name,
+  .been {
+    display: block;
+  }
+  /* The name takes whatever the column gives it. */
+  .name {
+    white-space: nowrap;
+    font-size: min(15.5cqw, 27cqh, calc(39cqw / max(3, var(--len) * 0.57)));
+    margin-left: -0.03em;
+  }
+  .been {
+    font-size: min(5.6cqw, 11cqh);
+    margin-top: 0.14em;
+  }
+  .verdict em {
+    color: var(--accent);
+  }
+}

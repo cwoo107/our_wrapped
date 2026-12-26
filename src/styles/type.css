@@ -1,0 +1,61 @@
+/*
+ * Type scale. Sizes use container units, so inside a SceneFrame they follow the stage, not the
+ * window. Override font-size freely in a scene; the classes carry the letterfit and axes.
+ *
+ *   .t-numeral   the one enormous number in a scene (set your own font-size in cqw/cqh)
+ *   .t-display   poster headline
+ *   .t-headline  secondary headline / setup line
+ *   .t-body      reading copy (never below 16px)
+ *   .t-label     mono caps (or use <Label>)
+ */
+.t-numeral,
+.t-display,
+.t-headline {
+  word-spacing: 0.07em;
+  font-family: var(--font-display);
+  font-optical-sizing: none;
+  font-feature-settings: 'lnum', 'kern';
+}
+.t-numeral {
+  font-weight: 900;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  letter-spacing: -0.055em;
+  line-height: 0.74;
+}
+.t-display {
+  font-size: clamp(2.6rem, 13cqmin, 9rem);
+  font-weight: 800;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+.t-headline {
+  font-size: clamp(1.5rem, 6cqmin, 3.4rem);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 72, 'SOFT' 100, 'WONK' 1;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.t-body {
+  font-family: var(--font-text);
+  font-size: clamp(1.0625rem, 2.6cqmin, 1.5rem);
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+.t-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6875rem, 1.55cqmin, 0.875rem);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.t-numeral em,
+.t-display em,
+.t-headline em {
+  font-style: italic;
+}

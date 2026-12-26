@@ -1,0 +1,61 @@
+.stage {
+  position: absolute;
+  inset: 0;
+}
+/* The year, built like a wall. Tall stages break it 20 / 25. */
+.wall {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  /* Centered with margins, not a transform, so offsetLeft is where the digits really are. */
+  inset-inline: 0;
+  margin-inline: auto;
+  width: max-content;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 0.035em 0;
+  font-size: min(33cqh, 78cqw);
+  color: var(--fg);
+}
+/* One digit, boxed exactly to its height so books rest on the ink and not on the line box. */
+.slab {
+  display: block;
+  height: 0.7em;
+  line-height: 0.723;
+}
+.words {
+  display: grid;
+  gap: clamp(4px, 1.4cqh, 16px);
+  font-weight: inherit;
+}
+.name {
+  --name-max: 19cqh;
+  --name-room: 92cqw;
+  display: block;
+  line-height: 0.9;
+  white-space: nowrap;
+  margin-left: -0.04em;
+}
+.line {
+  display: block;
+  font-size: min(8cqw, 5cqh);
+}
+@container scene (min-aspect-ratio: 1/1) {
+  .wall {
+    grid-template-columns: repeat(4, auto);
+    font-size: min(54cqh, 40cqw);
+    bottom: 22px;
+  }
+  .words {
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    column-gap: 2.5cqw;
+  }
+  .name {
+    --name-max: 25cqh;
+    --name-room: 56cqw;
+  }
+  .line {
+    font-size: min(8.4cqh, 4.6cqw);
+  }
+}

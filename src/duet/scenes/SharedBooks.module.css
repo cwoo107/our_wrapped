@@ -1,0 +1,133 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.title {
+  font-weight: 900;
+}
+/* Phones: the border runs down the middle, so words sit on a paper label across it. */
+.head {
+  align-self: center;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 10px 18px 12px;
+  rotate: -1.5deg;
+}
+.head .title {
+  font-size: clamp(1.5rem, 7.3cqw, 2.4rem);
+  text-align: center;
+}
+.foot {
+  align-self: center;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 8px 14px;
+  text-align: center;
+  max-width: 94%;
+}
+.head,
+.foot {
+  transition: opacity 0.15s;
+}
+.wait {
+  opacity: 0;
+}
+.books {
+  --cover: min(calc((100cqh - 270px) / var(--n) * 0.62), 52cqw);
+  --score: min(calc((100cqh - 270px) / var(--n) * 0.92), 26cqw);
+  position: absolute;
+  inset: 130px 0 calc(var(--safe-bottom) + 88px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+}
+.one {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cover {
+  position: relative;
+  width: var(--cover);
+}
+.mark {
+  position: absolute;
+  left: 50%;
+  bottom: -0.7em;
+  translate: -50% 0;
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.2em 0.55em;
+}
+.same {
+  background: var(--marigold);
+  color: var(--ink);
+}
+.score {
+  width: calc(var(--score) * 0.86);
+  display: grid;
+  place-items: center;
+  line-height: 0.8;
+}
+.a {
+  color: var(--ink);
+}
+.b {
+  color: var(--paper);
+}
+.none {
+  font-size: clamp(0.75rem, 2cqh, 1.05rem);
+  text-align: center;
+  padding: 4px;
+}
+@container scene (min-aspect-ratio: 1/1) {
+  .head,
+  .foot {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    rotate: none;
+    align-self: start;
+    text-align: left;
+  }
+  .head .title {
+    font-size: min(8cqh, 5.2cqw);
+    text-align: left;
+  }
+  .foot {
+    color: var(--paper);
+    align-self: end;
+    text-align: right;
+    max-width: 22em;
+  }
+  .books {
+    --cover: min(calc(23cqh * var(--most)), calc(86cqw / var(--n) * 0.8));
+    --score: calc(14.5cqh * var(--most));
+    inset: 0;
+    flex-direction: row;
+    justify-content: center;
+    gap: min(5cqw, calc(86cqw / var(--n) * 0.2));
+    padding: 0 5cqw;
+  }
+  .one {
+    flex-direction: column;
+    gap: 2.2cqh;
+  }
+  .score {
+    width: auto;
+    height: calc(10cqh * var(--most));
+    align-items: end;
+  }
+  .score.b {
+    align-items: start;
+  }
+  .mark {
+    bottom: auto;
+    top: 50%;
+  }
+}

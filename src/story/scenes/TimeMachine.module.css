@@ -1,0 +1,179 @@
+.stage {
+  position: absolute;
+  inset: 0;
+}
+.span {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqh;
+  margin-top: 1.6cqh;
+  color: var(--accent);
+}
+.span > :first-child {
+  font-size: min(16.4cqh, calc(92cqw / (var(--digits) * 0.53)));
+  margin-left: -0.04em;
+}
+.unit {
+  font-size: min(11cqw, 5.6cqh);
+  font-style: italic;
+}
+.kicker {
+  text-wrap: balance;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.axis {
+  position: absolute;
+  background: var(--fg);
+}
+.tick {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+.tick::after {
+  content: '';
+  width: 8px;
+  height: 3px;
+  background: var(--fg);
+}
+/* A book lying flat (or, on a tall stage, standing up): cloth, one band, a hairline between neighbors. */
+.mark {
+  position: absolute;
+  box-shadow: inset 0 0 0 0.75px var(--ink);
+  overflow: hidden;
+}
+.mark::before {
+  content: '';
+  position: absolute;
+  background: var(--band);
+  inset: 14% 0 68%;
+}
+.hero {
+  position: absolute;
+}
+.caption {
+  position: absolute;
+}
+.year {
+  font-size: min(9cqw, 5cqh);
+  line-height: 0.95;
+}
+.title {
+  font-size: min(5cqw, 2.5cqh);
+  margin: 0.15em 0 0.3em;
+}
+
+.piles {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 54cqh;
+}
+.columns {
+  --yr: min(16cqh, calc(88cqw / var(--cols) / var(--year-em)));
+  position: absolute;
+  inset: auto var(--safe-x) 0;
+  height: calc(54cqh + var(--yr) * 0.8 + var(--safe-bottom));
+}
+.years {
+  position: absolute;
+  inset: 54cqh 0 auto;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  border-top: 7px solid var(--fg);
+  padding-top: 0.6cqh;
+  text-align: center;
+  font-size: var(--yr);
+  color: var(--accent);
+}
+.years > * {
+  font-size: inherit;
+}
+.card {
+  position: absolute;
+}
+.tense {
+  font-size: min(12.4cqw, 9cqh);
+}
+.presentLine {
+  margin-top: 1.6cqh;
+}
+
+@container scene (min-aspect-ratio: 1/1) {
+  .span {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 2.4cqw;
+    margin-top: 2.4cqh;
+  }
+  .span > :first-child {
+    font-size: min(32cqh, calc(58cqw / (var(--digits) * 0.5)));
+  }
+  .unit {
+    font-size: min(7cqw, 12cqh);
+    line-height: 0.82;
+  }
+  .tick {
+    flex-direction: column-reverse;
+    transform: translateX(-50%);
+    gap: 3px;
+  }
+  .tick::after {
+    width: 3px;
+    height: 9px;
+  }
+  .mark::before {
+    inset: 0 76% 0 12%;
+  }
+  .year {
+    font-size: min(4.4cqw, 7cqh);
+  }
+  .title {
+    font-size: min(2cqw, 3.2cqh);
+    max-width: 24cqw;
+  }
+  .piles {
+    height: 50cqh;
+  }
+  .years {
+    inset: 50cqh 0 auto;
+  }
+  .columns {
+    height: calc(50cqh + var(--yr) * 0.8 + 4cqh);
+  }
+  .tense {
+    font-size: min(11cqh, 6.8cqw);
+  }
+  .presentLine {
+    margin-top: 2.4cqh;
+  }
+}
+/* Phones on their side. */
+@container scene (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  /* Year, two lines of title and the author have to fit beside a cover under 80px tall. */
+  .year {
+    font-size: 5.6cqh;
+  }
+  .title {
+    margin: 0.05em 0 0.1em;
+    line-height: 1.05;
+  }
+  .caption {
+    line-height: 1;
+  }
+  .piles {
+    height: 40cqh;
+  }
+  .years {
+    inset: 40cqh 0 auto;
+  }
+  .columns {
+    height: calc(40cqh + var(--yr) * 0.8 + 4cqh);
+  }
+}

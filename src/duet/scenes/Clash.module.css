@@ -1,0 +1,88 @@
+.said {
+  position: absolute;
+  display: grid;
+}
+.num {
+  font-size: 35cqh;
+}
+.line {
+  font-weight: 750;
+  font-size: clamp(1.7rem, 7.4cqw, 3.2rem);
+}
+.a {
+  color: var(--ink);
+  left: var(--safe-x);
+  top: calc(var(--safe-top) + 4px);
+  gap: 2cqh;
+  max-width: 88cqw;
+}
+.b {
+  color: var(--paper);
+  right: var(--safe-x);
+  bottom: calc(var(--safe-bottom) + 6px);
+  gap: 2.4cqh;
+  text-align: right;
+  justify-items: end;
+  max-width: 88cqw;
+}
+.b .num {
+  order: -1;
+}
+.cover {
+  --w: min(44cqw, 21cqh);
+  position: absolute;
+  width: var(--w);
+  left: 50%;
+  top: 50%;
+  margin: calc(var(--w) * -0.85) 0 0 calc(var(--w) * -0.35);
+}
+.slipSpot {
+  position: absolute;
+  inset: 64cqh auto auto var(--safe-x);
+}
+.slip {
+  max-width: 50cqw;
+  display: grid;
+  gap: 4px;
+}
+.slip h2 {
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+@container scene (min-aspect-ratio: 1/1) {
+  .num {
+    font-size: min(76cqh, 44cqw);
+  }
+  .line {
+    font-size: min(3.4cqw, 6.4cqh);
+    max-width: 8em;
+  }
+  .a {
+    left: 5cqw;
+    top: calc(var(--safe-top) + 2cqh);
+    gap: 4cqh;
+    max-width: 40cqw;
+  }
+  .b {
+    right: 5cqw;
+    bottom: 7cqh;
+    gap: 4cqh;
+    max-width: 40cqw;
+  }
+  .cover {
+    --w: min(27cqw, 40cqh);
+    margin: calc(var(--w) * -0.8) 0 0 calc(var(--w) * -0.5);
+  }
+  .slipSpot {
+    inset: 77cqh 0 auto;
+    display: grid;
+    justify-items: center;
+  }
+  .slip {
+    max-width: 34cqw;
+    text-align: center;
+  }
+  .slip h2 {
+    font-size: clamp(1.5rem, 6cqmin, 3rem);
+  }
+}

@@ -1,0 +1,32 @@
+.spine {
+  position: relative;
+  flex: none;
+  width: calc(var(--shelf-h) * var(--t));
+  height: calc(var(--shelf-h) * var(--h));
+  background-color: var(--s);
+  /* Hard-edged light on the left, shade on the right: a rounded spine in two flat inks. */
+  box-shadow: inset 2px 0 0 rgb(255 246 228 / 0.28), inset -2px 0 0 rgb(20 17 15 / 0.3);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.title {
+  writing-mode: vertical-rl;
+  /* Otherwise a curly apostrophe is set upright in a full em of its own. */
+  text-orientation: sideways;
+  max-height: 72%;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 30, 'SOFT' 60, 'WONK' 1;
+  font-weight: 700;
+  font-size: calc(var(--shelf-h) * var(--fs));
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+/* Five bindings. */
+.d0 { background-image: linear-gradient(var(--a) 0 9%, transparent 0 91%, var(--a) 0); }
+.d1 { background-image: linear-gradient(transparent 7%, var(--a) 0 8.6%, transparent 0 10.6%, var(--a) 0 12.2%, transparent 0 87.8%, var(--a) 0 89.4%, transparent 0 91.4%, var(--a) 0 93%, transparent 0); }
+.d2 { background-image: linear-gradient(transparent 84%, var(--b) 0); }
+.d3 { background-image: linear-gradient(var(--b) 0 12%, var(--a) 0 14.5%, transparent 0); }
+.d4 { background-image: linear-gradient(transparent 5%, var(--b) 0 6.8%, transparent 0 93.2%, var(--b) 0 95%, transparent 0); }

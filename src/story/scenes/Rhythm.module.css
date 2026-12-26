@@ -1,0 +1,292 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.word {
+  color: var(--accent2);
+  font-size: min(calc(93cqw / (var(--chars) * 0.56)), 11.5cqh);
+  line-height: 0.95;
+  font-weight: 900;
+  white-space: nowrap;
+  margin-top: 0.02em;
+}
+.word em {
+  color: inherit;
+}
+.story {
+  display: grid;
+  gap: 1cqh;
+  margin-top: 1.4cqh;
+}
+.kicker {
+  font-size: clamp(1.3rem, 5.6cqmin, 2.9rem);
+}
+.quiet {
+  text-wrap: balance;
+}
+
+/* The skyline stands on the floor, wall to wall. */
+.year {
+  /* Height available to the tallest column, minus its number and crown. */
+  --floor: 13cqh;
+  --room: 35cqh;
+  --unit: min(calc(var(--room) / var(--max)), 15cqh);
+  position: absolute;
+  inset: auto 0 0;
+}
+.chart {
+  position: absolute;
+  inset: auto 10px var(--floor);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+  align-items: end;
+}
+.chart::before {
+  content: '';
+  position: absolute;
+  inset: auto -100cqw calc(1.35em * 0.6875 + 13px);
+  height: 5px;
+  background: var(--fg);
+}
+.month {
+  container-type: inline-size;
+  position: relative;
+}
+.bar {
+  display: flex;
+  flex-direction: column-reverse;
+  position: relative;
+  transform-origin: 50% 100%;
+}
+.bar i {
+  height: calc(var(--unit) - clamp(1px, var(--unit) * 0.14, 4px));
+  margin-bottom: clamp(1px, var(--unit) * 0.14, 4px);
+  background: var(--accent);
+  visibility: hidden;
+}
+.peak .bar i {
+  background: var(--accent2);
+}
+.go i {
+  visibility: visible;
+  animation: slam 0.34s cubic-bezier(0.45, 0, 0.9, 0.55) backwards;
+}
+@keyframes slam {
+  from {
+    transform: translateY(-85cqh);
+  }
+}
+.squash {
+  animation: squash 0.5s 0.16s var(--ease-out);
+}
+@keyframes squash {
+  25% {
+    transform: scale(1.07, 0.955);
+  }
+}
+.count {
+  position: relative;
+  justify-self: center;
+  text-align: center;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  font-weight: 900;
+  font-size: min(70cqw, 8cqh);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  padding-bottom: 0.1em;
+}
+.peak .count {
+  color: var(--accent2);
+  font-size: min(125cqw, 10cqh);
+  margin-inline: -20cqw;
+}
+/* Crowned neighbors must not run into each other. */
+.shared.peak .count {
+  font-size: min(78cqw, 9cqh);
+  margin-inline: 0;
+}
+.crown {
+  position: absolute;
+  bottom: 96%;
+  left: 50%;
+  width: 1.05em;
+  margin-left: -0.525em;
+  overflow: visible;
+}
+.name {
+  display: block;
+  text-align: center;
+  padding-top: 13px;
+}
+.name span {
+  display: none;
+}
+.peak .name {
+  color: var(--accent2);
+}
+.ahead .name {
+  opacity: 0.45;
+}
+/* An empty column is the one place with room for a word. */
+.hush {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  translate: -50% 0;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  rotate: 180deg;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 72, 'SOFT' 100, 'WONK' 1;
+  font-style: italic;
+  font-weight: 600;
+  font-size: min(74cqw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.bookend {
+  position: absolute;
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  bottom: 1.3cqh;
+}
+.first {
+  left: 14px;
+  flex-direction: row-reverse;
+}
+.last {
+  right: 14px;
+  text-align: right;
+}
+.cover {
+  width: 5.7cqh !important;
+}
+.caption {
+  display: grid;
+  gap: 1px;
+  align-content: center;
+  width: 31cqw;
+  height: 8.6cqh;
+}
+.caption :global(.t-label) {
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.bookTitle {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 30, 'SOFT' 100, 'WONK' 1;
+  font-weight: 650;
+  font-size: 0.875rem;
+  line-height: 1.1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+@container scene (max-aspect-ratio: 1/1) and (max-height: 720px) {
+  .year {
+    --room: 29cqh;
+    --floor: 14.5cqh;
+  }
+  .kicker {
+    font-size: 1.2rem;
+  }
+  .quiet {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+}
+@container scene (min-aspect-ratio: 1/1) {
+  .layout {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 4cqw;
+    align-content: start;
+  }
+  .setup {
+    grid-column: 1;
+  }
+  .word {
+    grid-column: 1;
+    font-size: min(calc(52cqw / (var(--chars) * 0.56)), 21cqh);
+    line-height: 0.92;
+  }
+  .story {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0.4cqh;
+    max-width: 38cqw;
+    justify-self: end;
+  }
+  .kicker {
+    font-size: min(2.7cqw, 4.6cqh);
+  }
+  .year {
+    --floor: 0px;
+    --room: 41cqh;
+    --side: clamp(96px, 11.5cqw, 190px);
+  }
+  .chart {
+    inset-inline: calc(var(--side) + 26px);
+    gap: 0.5cqw;
+    bottom: 14px;
+  }
+  .chart::before {
+    bottom: calc(1.35em * 0.875 + 11px);
+    height: 7px;
+  }
+  .name {
+    padding-top: 14px;
+  }
+  .name span {
+    display: inline;
+  }
+  .bookend {
+    flex-direction: column;
+    align-items: stretch;
+    width: var(--side);
+    bottom: calc(14px + 1.35em * 0.875 + 18px);
+    gap: 12px;
+  }
+  .first {
+    left: 22px;
+  }
+  .last {
+    right: 22px;
+    text-align: left;
+  }
+  .cover {
+    width: 100% !important;
+    margin: 0;
+  }
+  .caption {
+    width: auto;
+    height: auto;
+  }
+  .bookTitle {
+    font-size: clamp(0.9rem, 1.9cqh, 1.15rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .go i {
+    animation: show 0.4s backwards;
+    animation-delay: 0s !important;
+  }
+  .squash {
+    animation: none;
+  }
+  @keyframes show {
+    from {
+      opacity: 0;
+    }
+  }
+}

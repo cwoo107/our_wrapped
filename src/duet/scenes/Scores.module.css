@@ -1,0 +1,198 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2cqh;
+  color: var(--paper);
+}
+.board {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 calc(var(--safe-x) * -1);
+}
+.top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 15cqh;
+  flex: none;
+}
+.top > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.2cqh var(--safe-x) 1.6cqh;
+  min-width: 0;
+  transition: translate 0.6s var(--spring-soft);
+}
+.top > .a {
+  padding-right: 14px;
+}
+.top > .b {
+  padding-left: 14px;
+  flex-direction: column-reverse;
+}
+.top > .a .tally,
+.top > .b .who {
+  align-self: flex-end;
+}
+.a {
+  background: var(--tomato);
+  color: var(--ink);
+}
+.b {
+  background: var(--cobalt);
+  color: var(--paper);
+}
+.board:not(.on) .a {
+  translate: -100% 0;
+}
+.board:not(.on) .b {
+  translate: 100% 0;
+}
+.who {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  font-size: min(8cqw, 4cqh, calc(72cqw / var(--len)));
+  max-width: 100%;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  padding-right: 0.08em;
+}
+.tally {
+  font-size: 11.5cqh;
+  line-height: 0.72;
+  flex: none;
+}
+.rows {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.row {
+  --seam: 50%;
+  position: relative;
+  flex: 1;
+  max-height: 12cqh;
+  min-height: 0;
+  overflow: hidden;
+}
+.go .wina {
+  --seam: 66%;
+}
+.go .winb {
+  --seam: 34%;
+}
+.val {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0 var(--safe-x);
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 72, 'SOFT' 100, 'WONK' 1;
+  letter-spacing: -0.035em;
+  font-size: calc(clamp(1.4rem, 3.3cqh, 3rem) * var(--fit));
+  line-height: 1;
+  transition: translate 0.55s var(--spring-soft) calc(var(--i) * 0.05s), clip-path 0.8s var(--spring) calc(var(--i) * 0.14s);
+}
+.val b {
+  font-weight: 650;
+}
+.wina .a b,
+.winb .b b {
+  font-weight: 900;
+  font-size: 1.22em;
+}
+.val.a {
+  clip-path: inset(0 calc(100% - var(--seam)) 0 0);
+}
+.val.b {
+  justify-content: flex-end;
+  clip-path: inset(0 0 0 var(--seam));
+}
+.star {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: clamp(26px, 4cqh, 38px);
+  scale: 0;
+  transition: scale 0.5s var(--spring) calc(var(--i) * 0.14s + 0.3s);
+}
+.go .star {
+  scale: 1;
+}
+.wina .star {
+  right: calc(100% - 9px);
+}
+.winb .star {
+  left: calc(100% - 9px);
+}
+.what {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 0.35em 0.7em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s calc(var(--i) * 0.05s + 0.3s);
+}
+.on .what {
+  opacity: 1;
+}
+.note {
+  font-weight: 600;
+}
+@container scene (min-aspect-ratio: 1/1) {
+  .top {
+    height: 17cqh;
+  }
+  .top > .a,
+  .top > .b {
+    flex-direction: row;
+    align-items: center;
+    gap: 2cqw;
+    padding-block: 0;
+  }
+  .top > .a .tally,
+  .top > .b .who {
+    align-self: auto;
+  }
+  .who {
+    font-size: min(9cqh, 5cqw, calc(54cqw / var(--len)));
+  }
+  .tally {
+    font-size: 17cqh;
+  }
+  .top > .a {
+    padding-right: 3cqw;
+  }
+  .top > .b {
+    padding-left: 3cqw;
+  }
+  .val {
+    font-size: calc(5cqh * var(--fit));
+  }
+  .note {
+    font-size: min(2.8cqw, 5cqh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .val,
+  .top > span {
+    transition: none;
+  }
+}

@@ -1,0 +1,14 @@
+.count {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum', 'tnum';
+  white-space: nowrap;
+}
+.ghost {
+  visibility: hidden;
+}
+.live {
+  position: absolute;
+  inset: 0;
+}

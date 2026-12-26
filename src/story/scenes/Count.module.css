@@ -1,0 +1,121 @@
+.layout {
+  --shelf-box: 31cqh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--shelf-box) - 8px);
+}
+.numeral {
+  font-size: min(calc((69cqh - 230px) * 0.92), 47cqh, calc(98cqw / (var(--digits) * 0.6)));
+  margin: 0.05em 0 0 -0.045em;
+  color: var(--accent);
+  line-height: 0.74;
+}
+.booksRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.books {
+  font-size: min(23cqw, 10.5cqh);
+  line-height: 0.86;
+  font-weight: 900;
+}
+.after {
+  display: grid;
+  gap: clamp(6px, 1.4cqh, 16px);
+  margin-top: 1.6cqh;
+}
+.after em {
+  color: var(--accent);
+}
+.pace {
+  font-size: clamp(1.5rem, 7.2cqmin, 4rem);
+}
+
+/* Shelves are bolted to the bottom edge and run wall to wall. */
+.shelves {
+  position: absolute;
+  inset: auto 0 0;
+  height: 31cqh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  padding-left: 3px;
+  border-bottom: 7px solid var(--ink);
+}
+.spine {
+  visibility: hidden;
+}
+.go .spine {
+  visibility: visible;
+  animation: fly 0.85s var(--spring-soft) backwards;
+}
+@keyframes fly {
+  from {
+    transform: translate(70cqw, -95cqh) rotate(75deg);
+  }
+}
+/* A shelf that is not full lets its last book lean. */
+.lean {
+  margin-left: calc(var(--shelf-h) * var(--h) * 0.139);
+  transform-origin: 0 100%;
+  transform: rotate(-8deg);
+}
+
+.seal {
+  flex: none;
+  width: min(25cqw, 13cqh);
+  margin: -3cqh -6px -3cqh 0;
+}
+
+@container scene (min-aspect-ratio: 1/1) {
+  .layout {
+    --shelf-box: 33cqh;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 3.5cqw;
+  }
+  .setup {
+    grid-column: 1 / -1;
+  }
+  /* The numeral stands behind the books; their tops cut into its feet. */
+  .numeral {
+    font-size: min(calc((67cqh - 132px) / 0.74), 72cqh, calc(56cqw / (var(--digits) * 0.6)));
+    align-self: end;
+    margin-bottom: -0.02em;
+  }
+  .after {
+    align-self: end;
+    margin: 0 0 4cqh;
+    max-width: 40cqw;
+  }
+  .books {
+    font-size: min(13cqw, 23cqh, calc(33cqw / var(--digits)));
+  }
+  .shelves {
+    height: 33cqh;
+  }
+  .seal {
+    position: absolute;
+    margin: 0;
+    top: 0;
+    right: 0;
+    width: min(12cqw, 18cqh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .go .spine {
+    animation: appear 0.4s backwards;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+}
